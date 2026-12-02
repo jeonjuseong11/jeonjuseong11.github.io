@@ -24,11 +24,28 @@ export type Project = {
   stack: string[];
   highlights: string[];
   cases: Case[];
+  // 메인의 프로젝트 카드에 쓰는 값
+  card: {
+    cat: "web" | "app" | "tool"; // 필터 분류
+    labels: string[]; // 카드 위 태그
+    desc: string;
+    big: string[]; // 대표 수치. 홀수 번째 조각은 작게 나옵니다. 예: ["−81", "%"]
+    bigLabel: string;
+    tags: string[];
+  };
 };
 
 export const projects: Project[] = [
   {
     id: "a015-platform",
+    card: {
+      cat: "web",
+      labels: ["웹", "메인"],
+      desc: "문자 발송·상담 웹을 Gateway 기반 멀티 사이트 구조로 다시 설계",
+      big: ["−81", "%"],
+      bigLabel: "첫 로딩 번들",
+      tags: ["React", "STOMP", "Vitest"],
+    },
     title: "문자 발송·상담 웹 플랫폼",
     period: "2025.05 서비스 시작 · 운영 중",
     headline: "1,500개 파일 레거시를 운영하면서 구조 이관, 테스트 0개 → 1,948개",
@@ -178,6 +195,14 @@ export const projects: Project[] = [
   },
   {
     id: "billing-portal",
+    card: {
+      cat: "web",
+      labels: ["웹"],
+      desc: "통계·정산·세금계산서·선불 충전을 한 곳에서 처리하는 고객 포털",
+      big: ["20→5"],
+      bigLabel: "하루 충전 확인 문의",
+      tags: ["React", "SSE", "TanStack Table"],
+    },
     title: "고객 통합 정산 포털",
     period: "2024.01 개발 참여 시작 · 운영 중",
     headline: "충전 확인 문의를 하루 약 20건에서 5~6건으로",
@@ -276,6 +301,14 @@ export const projects: Project[] = [
   },
   {
     id: "a015-app",
+    card: {
+      cat: "app",
+      labels: ["앱"],
+      desc: "전용 번호·본인인증·문자·통화·인앱 결제를 담은 통신 앱",
+      big: ["0.2", "s"],
+      bigLabel: "앱 시작 로그인 확인",
+      tags: ["React Native", "STOMP", "SQLCipher"],
+    },
     title: "문자·통화 모바일 앱",
     period: "2025.09 개발 참여 시작 · iOS·Android 운영 중",
     headline: "토큰 갱신 뒤 재요청이 취소되던 오류 수정, 주소록 7.5만 건 화면 멈춤 줄임",
@@ -370,8 +403,7 @@ export const projects: Project[] = [
         problem: "앱을 켜면 서버에서 로그인 상태를 확인한 뒤에야 첫 화면을 그렸습니다.",
         solution:
           "저장된 로그인 정보로 화면을 먼저 그리고 서버 확인은 뒤에서 하게 바꿨습니다. 토큰이 10분 넘게 남아 있으면 갱신하지 않고 그대로 써서, 소켓과 웹뷰가 이중으로 연결되는 것도 막았습니다.",
-        result:
-          "시작 시 로그인 확인이 1.4초에서 0.2초로, 스플래시 해제가 2.8~3.7초에서 1.9~2.4초로 줄었습니다.",
+        result: "시작 시 로그인 확인이 1.4초에서 0.2초로, 스플래시 해제가 2.8~3.7초에서 1.9~2.4초로 줄었습니다.",
       },
       {
         title: "앱 동기화에 필요한 API를 백엔드에 직접 추가",
@@ -440,6 +472,14 @@ export const projects: Project[] = [
   },
   {
     id: "cafe-order",
+    card: {
+      cat: "web",
+      labels: ["웹", "키오스크"],
+      desc: "키오스크·모바일 오더·POS를 한 코드베이스로 운영하는 주문 시스템",
+      big: ["−77", "%"],
+      bigLabel: "키오스크 첫 로딩 JS",
+      tags: ["React", "SSE", "결제"],
+    },
     title: "카페 주문 시스템",
     period: "2025.06 개발 참여 시작 · 운영 중",
     headline: "결제를 막던 할인 계산 오류 수정, 키오스크 첫 로딩 JS 77% 감소",
@@ -528,6 +568,14 @@ export const projects: Project[] = [
   },
   {
     id: "intranet",
+    card: {
+      cat: "web",
+      labels: ["웹", "사내"],
+      desc: "결재·계약·인사 66개 화면을 Next.js로 옮기는 사내 플랫폼",
+      big: ["33", "/66"],
+      bigLabel: "66개 화면 중 개발",
+      tags: ["Next.js", "NextAuth", "SSE"],
+    },
     title: "차세대 인트라넷",
     period: "2024.07 개발 참여 시작 · 레거시 병행 운영 및 점진 이관",
     headline: "66개 화면 중 33개 개발, 페이지 이동 약 3~5초 → 약 1~2초",
@@ -669,6 +717,14 @@ export const projects: Project[] = [
   // },
   {
     id: "daily-report",
+    card: {
+      cat: "tool",
+      labels: ["사내"],
+      desc: "DB와 GA4 지표를 모아 매일 보고 시트를 채우는 Python 도구",
+      big: ["20", "분", "→0"],
+      bigLabel: "매일 수작업 시간",
+      tags: ["Python", "GA4", "Sheets API"],
+    },
     title: "일일 보고 자동화",
     period: "2026.01 – 2026.02 구축 · 이후 매일 운영",
     headline: "매일 20분 걸리던 조회·입력을 정기 실행으로",

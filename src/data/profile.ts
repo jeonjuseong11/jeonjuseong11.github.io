@@ -12,6 +12,17 @@ export const profile = {
   nameEn: "Jeon Juseong",
   role: "Frontend Engineer",
   tagline: "불편함에 귀 기울이고 함께 해결하며, 속으로 뿌듯해하는 개발자입니다.",
+  level: "3년 차",
+  // 첫 화면의 큰 제목. em 은 파란색으로 강조됩니다.
+  headline: { before: "한 번은 고치고,", em: "두 번은 막는", after: "개발자 전주성" },
+  tags: ["고객문의_직접응대", "레거시이관", "실시간통신", "테스트도입", "번들최적화", "재발방지", "ClaudeCode"],
+  // 첫 화면의 주력 기술 카드
+  heroSkills: [
+    { group: "Frontend · Mobile", items: ["React", "TypeScript", "Next.js", "React Native"] },
+    { group: "Realtime", items: ["STOMP", "SSE"] },
+    { group: "Data", items: ["TanStack Query", "Zustand"] },
+    { group: "Quality", items: ["Vitest", "Playwright"] },
+  ],
   // 소개 첫 문단. links 의 phrase 는 text 안의 구절과 글자까지 같아야 하고, 해당 프로젝트 상세로 연결됩니다.
   story: {
     text: '제가 만든 것으로 사람들의 삶이 편해지는, 그렇게 다른 사람에게 영향을 주는 삶을 살고 싶습니다. 개발하면서 가장 좋았던 순간들은 기술적으로 어려운 문제를 풀었을 때가 아니라, 제가 만든 것이 누군가의 하루를 실제로 바꾸는 걸 봤을 때였습니다. 매일 하던 수작업이 사라지고, 기다리던 화면이 바로 뜨는 걸 옆에서 지켜볼 때 "내가 다른 사람에게 영향을 줄 수 있는 사람이구나"라는 걸 실감했습니다.',
@@ -43,6 +54,7 @@ export const profile = {
 export const changes = [
   {
     label: "하루 충전 확인 문의",
+    back: ["웹에서 처리 상태를", "바로 보게 바꿨어요"],
     basis: "직접 응대한 동일 유형 문의 건수 기준, 2026.11 현재 유지",
     before: "약 20건",
     after: "5~6건",
@@ -50,6 +62,8 @@ export const changes = [
   },
   {
     label: "문자 상담 웹 첫 로딩 번들",
+    short: "문자 상담 웹 첫 로딩",
+    back: ["gzip 기준", "1,182 → 209kB"],
     basis: "vite 빌드 entry 기준, gzip 1,182 → 209kB",
     before: "3,786kB",
     after: "703kB",
@@ -57,6 +71,7 @@ export const changes = [
   },
   {
     label: "키오스크 첫 로딩 JS",
+    back: ["gzip 기준", "898 → 228kB"],
     basis: "vite 빌드 기준, gzip 898 → 228kB",
     before: "2,973kB",
     after: "672kB",
@@ -64,6 +79,7 @@ export const changes = [
   },
   {
     label: "레거시 의존성 규칙 위반",
+    back: ["1,500개 파일 기준", "순환 import 52 → 0개"],
     basis: "1,500개 파일, dependency-cruiser 기준 · 순환 import 52 → 0개, FSD 레이어 위반 217 → 13개",
     before: "269개",
     after: "13개",
@@ -71,6 +87,8 @@ export const changes = [
   },
   {
     label: "첫 주문 쿠폰 미적용 비율",
+    short: "첫 주문 쿠폰 미적용",
+    back: ["쿠폰이 더 유리한 첫 주문", "운영 DB 근사치"],
     basis: "쿠폰이 회원 할인보다 유리한 첫 주문, 운영 DB 근사치",
     before: "19%",
     after: "8.5%",
@@ -78,6 +96,8 @@ export const changes = [
   },
   {
     label: "주소록 이름 인덱스 생성 시간",
+    short: "주소록 인덱스 생성",
+    back: ["주소록 7.5만 건", "갤럭시 실측"],
     basis: "주소록 7.5만 건, 갤럭시 실측",
     before: "0.63초",
     after: "0.09초",
@@ -85,6 +105,8 @@ export const changes = [
   },
   {
     label: "앱 시작 시 로그인 확인 시간",
+    short: "앱 시작 로그인 확인",
+    back: ["저장된 로그인으로 먼저 표시", "서버 확인은 뒤에서"],
     basis: "저장된 로그인으로 화면을 먼저 표시하고 서버 확인은 뒤에서 진행",
     before: "1.4초",
     after: "0.2초",
@@ -92,6 +114,8 @@ export const changes = [
   },
   {
     label: "인트라넷 페이지 이동 시간",
+    short: "인트라넷 페이지 이동",
+    back: ["레거시와 차세대", "병행 운영 비교"],
     basis: "레거시와 차세대 병행 운영 비교",
     before: "약 3~5초",
     after: "약 1~2초",
@@ -99,10 +123,59 @@ export const changes = [
   },
   {
     label: "의존성 보안 취약점",
+    back: ["차세대 인트라넷", "의존성 정리"],
     basis: "차세대 인트라넷",
     before: "117개",
     after: "12개",
     project: "intranet",
+  },
+  {
+    label: "웹 유닛 테스트",
+    back: ["동료를 설득해 도입", "E2E 56개 함께"],
+    basis: "문자 발송·상담 웹, 0개에서 시작",
+    before: "0개",
+    after: "1,948개",
+    project: "a015-platform",
+  },
+] as {
+  label: string;
+  short?: string; // 메인 카드 아래에 적는 짧은 이름. 없으면 label 을 씁니다.
+  back: [string, string]; // 메인 카드를 뒤집었을 때 보이는 두 줄
+  basis: string;
+  before: string;
+  after: string;
+  project: string;
+}[];
+
+// 첫 화면의 "이렇게 일해요". 누르면 설명과 근거 수치가 뜹니다.
+export const how = [
+  {
+    k: "고객 문의",
+    title: "문의는 기능으로",
+    text: "고객 전화를 직접 받다가 같은 충전 확인 문의가 하루 약 20건 반복되는 걸 보고, 고객이 웹에서 처리 상태를 바로 확인하도록 바꿨습니다.",
+    evidence: [
+      ["충전 확인 문의", "20건 → 5~6건"],
+      ["사용 현황 확인 문의", "대시보드 도입 후 미접수"],
+    ],
+  },
+  {
+    k: "테스트",
+    title: "버그는 테스트로",
+    text: "고친 버그는 테스트 코드로 재현해 남깁니다. 반복되는 오류 사례를 근거로 동료를 설득해 테스트를 처음 도입했습니다.",
+    evidence: [
+      ["웹 유닛 테스트", "0개 → 1,948개"],
+      ["웹 E2E 테스트", "56개"],
+      ["앱 테스트", "팀 1,331개 중 716개 작성"],
+    ],
+  },
+  {
+    k: "재발 방지",
+    title: "반복은 규칙으로",
+    text: "같은 유형의 버그가 반복되면 문서로 정리하고, 검사 도구와 규칙으로 만들어 커밋 전에 걸리게 했습니다. Claude Code로 작업할 때도 같은 규칙을 강제합니다.",
+    evidence: [
+      ["순환 import", "52개 → 0개"],
+      ["FSD 레이어 위반", "217개 → 13개"],
+    ],
   },
 ];
 
@@ -216,12 +289,11 @@ export const education: Education[] = [
   },
 ];
 
+// 위 메뉴의 탭. id 는 메인의 섹션 id 와 같아야 합니다.
 export const nav = [
-  { id: "about", label: "소개" },
-  { id: "changes", label: "성과" },
-  { id: "featured", label: "대표 사례" },
-  { id: "projects", label: "프로젝트" },
-  { id: "skills", label: "기술" },
-  ...(education.length > 0 ? [{ id: "education", label: "학력" }] : []),
-  { id: "contact", label: "연락" },
+  { id: "about", label: "Intro" },
+  { id: "changes", label: "Numbers" },
+  { id: "projects", label: "Project" },
+  { id: "career", label: "Career" },
+  ...(education.length > 0 ? [{ id: "education", label: "Education" }] : []),
 ];
