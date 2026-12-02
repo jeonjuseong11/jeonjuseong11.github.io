@@ -54,6 +54,7 @@ export const profile = {
 export const changes = [
   {
     label: "하루 충전 확인 문의",
+    top: true,
     back: ["웹에서 처리 상태를", "바로 보게 바꿨어요"],
     basis: "직접 응대한 동일 유형 문의 건수 기준, 2026.11 현재 유지",
     before: "약 20건",
@@ -62,6 +63,7 @@ export const changes = [
   },
   {
     label: "문자 상담 웹 첫 로딩 번들",
+    top: true,
     short: "문자 상담 웹 첫 로딩",
     back: ["gzip 기준", "1,182 → 209kB"],
     basis: "vite 빌드 entry 기준, gzip 1,182 → 209kB",
@@ -88,7 +90,7 @@ export const changes = [
   {
     label: "첫 주문 쿠폰 미적용 비율",
     short: "첫 주문 쿠폰 미적용",
-    back: ["쿠폰이 더 유리한 첫 주문", "운영 DB 근사치"],
+    back: ["쿠폰을 몰라서 못 쓰던 고객에게", "최저가가 자동 적용되게"],
     basis: "쿠폰이 회원 할인보다 유리한 첫 주문, 운영 DB 근사치",
     before: "19%",
     after: "8.5%",
@@ -105,6 +107,7 @@ export const changes = [
   },
   {
     label: "앱 시작 시 로그인 확인 시간",
+    top: true,
     short: "앱 시작 로그인 확인",
     back: ["저장된 로그인으로 먼저 표시", "서버 확인은 뒤에서"],
     basis: "저장된 로그인으로 화면을 먼저 표시하고 서버 확인은 뒤에서 진행",
@@ -131,6 +134,7 @@ export const changes = [
   },
   {
     label: "웹 유닛 테스트",
+    top: true,
     back: ["동료를 설득해 도입", "E2E 56개 함께"],
     basis: "문자 발송·상담 웹, 0개에서 시작",
     before: "0개",
@@ -139,6 +143,7 @@ export const changes = [
   },
 ] as {
   label: string;
+  top?: boolean; // 메인에서 크게 보여 줄 대표 성과
   short?: string; // 메인 카드 아래에 적는 짧은 이름. 없으면 label 을 씁니다.
   back: [string, string]; // 메인 카드를 뒤집었을 때 보이는 두 줄
   basis: string;

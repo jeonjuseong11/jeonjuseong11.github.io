@@ -2,12 +2,10 @@ import Link from "next/link";
 import { type ReactNode, ViewTransition } from "react";
 import Avatar from "@/components/Avatar";
 import Big from "@/components/Big";
-import Carousel from "@/components/Carousel";
-import How from "@/components/How";
 import PageShell from "@/components/PageShell";
 import Tech from "@/components/Tech";
 import Who from "@/components/Who";
-import { careers, changes, education, profile, skills } from "@/data/profile";
+import { careers, changes, education, how, profile, skills } from "@/data/profile";
 import { projectHref, projects } from "@/data/projects";
 import { splitByPhrases } from "@/lib/splitByPhrases";
 
@@ -34,10 +32,13 @@ function Story() {
   );
 }
 
-function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function Section({ id, title, hint, children }: { id: string; title: string; hint?: string; children: ReactNode }) {
   return (
     <section className="sec" id={id}>
-      <h2 className="sec-title">{title}</h2>
+      <h2 className="sec-title">
+        {title}
+        {hint && <span className="sec-hint">{hint}</span>}
+      </h2>
       {children}
     </section>
   );
@@ -112,49 +113,37 @@ export default function Home() {
             </div>
           </div>
 
-          <How />
-
-          <Carousel
-            slides={projects.map((p) => ({
-              id: p.id,
-              href: projectHref(p.id),
-              title: p.title,
-              desc: p.card.desc,
-              labels: p.card.labels,
-              big: p.card.big,
-              bigLabel: p.card.bigLabel,
-            }))}
-          />
-
-          <div className="card ink contact">
-            <div>
-              <div className="k">연락처</div>
-              <div className="contact-title">
-                이메일로
-                <br />
-                연락 주세요
+          {/* 이렇게 일해요: 헤드라인을 뒷받침하는 세 가지 방식과 근거 수치 */}
+          <div className="ways">
+            {how.map((h, i) => (
+              <div key={h.title} className="card way">
+                <div>
+                  <div className="k">
+                    <span className="dot" />
+                    이렇게 일해요 {i + 1} · {h.k}
+                  </div>
+                  <h3 className="way-title">{h.title}</h3>
+                  <p className="way-text">{h.text}</p>
+                </div>
+                <dl className="way-ev">
+                  {h.evidence.map(([label, value]) => (
+                    <div key={label}>
+                      <dt>{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
               </div>
-            </div>
-            <div className="row">
-              <a href={`mailto:${profile.email}`}>{profile.email}</a>
-              <a href={profile.github} {...external}>
-                {githubText}
-              </a>
-              {/* 이력서는 주소를 넣었을 때만 보입니다. */}
-              {profile.resumeUrl && (
-                <a href={profile.resumeUrl} {...external}>
-                  이력서 PDF
-                </a>
-              )}
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      <Section id="changes" title="NUMBERS">
+      <Section id="changes" title="NUMBERS" hint="올리거나 누르면 근거가 보여요">
         <div className="nums">
-          {changes.map((c) => (
-            <div key={c.label} className="num" tabIndex={0}>
+          {/* 대표 성과(top)를 앞줄에 크게 둡니다. */}
+          {[...changes.filter((c) => c.top), ...changes.filter((c) => !c.top)].map((c) => (
+            <div key={c.label} className={c.top ? "num top" : "num"} tabIndex={0}>
               <div className="flip">
                 <div className="face front">
                   <s>{c.before}</s>
@@ -164,6 +153,7 @@ export default function Home() {
                   {c.back[0]}
                   <br />
                   {c.back[1]}
+                  <Link href={projectHref(c.project)}>프로젝트 보기 →</Link>
                 </div>
               </div>
               <p>{c.short ?? c.label}</p>
@@ -199,7 +189,6 @@ export default function Home() {
                     {l}
                   </span>
                 ))}
-                <span className="kw kw-live">운영 중</span>
               </div>
               {/* 상세 페이지의 제목과 같은 name 이라, 이동할 때 제목이 그 자리로 이어집니다. */}
               <ViewTransition name={`project-title-${p.id}`} share="morph" default="none">
