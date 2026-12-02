@@ -113,10 +113,10 @@ export default function Home() {
             </div>
           </div>
 
-          {/* 이렇게 일해요: 헤드라인을 뒷받침하는 세 가지 방식과 근거 수치 */}
+          {/* 이렇게 일해요: 헤드라인을 뒷받침하는 세 가지 방식과 근거 수치. 첫 장은 파랑, 셋째 장은 검정 */}
           <div className="ways">
             {how.map((h, i) => (
-              <div key={h.title} className="card way">
+              <div key={h.title} className={`card way ${["pt", "", "ink"][i]}`}>
                 <div>
                   <div className="k">
                     <span className="dot" />

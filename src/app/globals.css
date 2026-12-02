@@ -569,16 +569,16 @@ h4 {
     grid-template-columns: repeat(3, 1fr);
     gap: 12px;
   }
-  /* 글자는 13 · 14 · 20 · 24px 네 단계만 씁니다. */
+  /* 글자는 13 · 14 · 24px 세 단계만 씁니다. */
   .way {
     gap: 16px;
     padding: 20px;
   }
   .way-title {
     margin-top: 8px;
-    font-size: 20px;
+    font-size: 24px;
     font-weight: 800;
-    letter-spacing: -0.4px;
+    letter-spacing: -0.6px;
     line-height: 1.3;
   }
   .way-text {
@@ -624,6 +624,34 @@ h4 {
     letter-spacing: -0.8px;
     line-height: 1.15;
     color: var(--color-accent-d);
+  }
+
+  /* 색 카드: 파랑(포인트), 검정(강조) */
+  .way.pt {
+    background: linear-gradient(160deg, #3c6fd6, #2a58c0);
+    box-shadow: 0 10px 30px rgb(40 80 170 / 0.22);
+  }
+  .way.pt .k,
+  .way.pt .way-text,
+  .way.pt .way-ev dt,
+  .way.pt .way-ev dd,
+  .way.ink .way-ev dd {
+    color: #fff;
+  }
+  .way.pt .k .dot {
+    background: #fff;
+  }
+  .way.ink .k,
+  .way.ink .way-text,
+  .way.ink .way-ev dt {
+    color: rgb(255 255 255 / 0.72);
+  }
+  .way.pt .way-ev,
+  .way.ink .way-ev {
+    border-top-color: rgb(255 255 255 / 0.22);
+  }
+  .way.ink .way-ev div:first-child dd {
+    color: #8fb8ff;
   }
 
   /* ---------- 섹션 ---------- */
