@@ -125,6 +125,7 @@ export default function Home() {
                   <h3 className="way-title">{h.title}</h3>
                   <p className="way-text">{h.text}</p>
                 </div>
+                {/* 첫 근거는 크게, 나머지는 작은 줄로 */}
                 <dl className="way-ev">
                   {h.evidence.map(([label, value]) => (
                     <div key={label}>
